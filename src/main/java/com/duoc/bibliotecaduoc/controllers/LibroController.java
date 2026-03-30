@@ -2,6 +2,7 @@ package com.duoc.bibliotecaduoc.controllers;
 
 
 import com.duoc.bibliotecaduoc.models.Libro;
+import com.duoc.bibliotecaduoc.models.LibroDTO;
 import com.duoc.bibliotecaduoc.services.LibroService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,9 +23,9 @@ public class LibroController {
     private LibroService libroService;
 
     @GetMapping
-    public ResponseEntity<List<Libro>> findall(){
+    public ResponseEntity<List<Libro>> GetAll(){
         return ResponseEntity.status(HttpStatus.OK).body(
-                this.libroService.getall()
+                this.libroService.getAll()
         );
     }
 

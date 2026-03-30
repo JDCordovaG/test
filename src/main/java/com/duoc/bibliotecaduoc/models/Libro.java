@@ -8,7 +8,6 @@ import lombok.*;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-
 public class Libro {
 
     @NotNull(message = "El Id es obligatorio")

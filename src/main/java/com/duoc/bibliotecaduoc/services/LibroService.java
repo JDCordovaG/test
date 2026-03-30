@@ -2,6 +2,7 @@ package com.duoc.bibliotecaduoc.services;
 
 
 import com.duoc.bibliotecaduoc.models.Libro;
+import com.duoc.bibliotecaduoc.models.LibroDTO;
 import com.duoc.bibliotecaduoc.repositories.LibroRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,7 @@ public class LibroService {
     @Autowired
     private LibroRepository libroRepository;
 
-    public List<Libro> getall(){
+    public List<Libro> getAll(){
         return this.libroRepository.findall();
     }
 
@@ -63,15 +64,33 @@ public class LibroService {
         return response;
     }
 
+    public Map<String, Integer> count3(){
+        Map<String,Integer> response = new HashMap<>();
+        response.put("cantidadLibros",this.getAll().size());
+        return response;
+    }
+
     public List<Map<String, String>> getBookByAuthor(String author){
         List<Libro> filterAuthor = this.libroRepository.findByAuthor(author);
         List<Map<String, String>> response = new ArrayList<>();
-        Map<String, String> dicclibro = new HashMap<>();
         for (Libro libro : filterAuthor){
+            Map<String, String> dicclibro = new HashMap<>();
             dicclibro.put("title", libro.getTitulo());
             dicclibro.put("author", libro.getAutor());
             dicclibro.put("editorial", libro.getEditorial());
             response.add(dicclibro);
+        }
+        return response;
+    }
+
+    public List<LibroDTO> getBookByAuthorDTO(String author){
+        List<Libro> filterAuthor = this.libroRepository.findByAuthor(author);
+        List<LibroDTO> response = new ArrayList<>();
+        for (Libro libro : filterAuthor){
+            LibroDTO libroDTO = new LibroDTO(
+                    libro.getAutor(), libro.getTitulo(), libro.getEditorial()
+            );
+            response.add(libroDTO);
         }
         return response;
     }
