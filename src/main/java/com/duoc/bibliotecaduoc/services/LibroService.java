@@ -77,7 +77,6 @@ public class LibroService {
             Map<String, String> dicclibro = new HashMap<>();
             dicclibro.put("author", libro.getAutor());
             dicclibro.put("title", libro.getTitulo());
-            dicclibro.put("author", libro.getAutor());
             dicclibro.put("editorial", libro.getEditorial());
             response.add(dicclibro);
         }
