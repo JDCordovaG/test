@@ -52,6 +52,11 @@ public class LibroController {
         return ResponseEntity.status(HttpStatus.OK).body(this.libroService.getBookByAuthor(author));
     }
 
+    @GetMapping("/author/dto/{author}")
+    public ResponseEntity<List<LibroDTO>> getByAuthorDTO(@PathVariable String author) {
+        return ResponseEntity.status(HttpStatus.OK).body(this.libroService.getBookByAuthorDTO(author));
+    }
+
     @GetMapping("/isbn/{isbn}")
     public ResponseEntity<List<Map<String, String>>> getByIsbn(@PathVariable String isbn) {
         return ResponseEntity.status(HttpStatus.OK).body(this.libroService.getLibroByIsbn(isbn));
