@@ -19,7 +19,7 @@ public class LibroRepository {
     // Obtener libro por ID
     public Libro findById(Long id){
         for (Libro libro : this.listaLibros){
-            if (libro.getId() == id){
+            if (Objects.equals(libro.getId())){
                 return libro;
             }
         }
