@@ -75,6 +75,7 @@ public class LibroService {
         List<Map<String, String>> response = new ArrayList<>();
         for (Libro libro : filterAuthor){
             Map<String, String> dicclibro = new HashMap<>();
+            dicclibro.put("author", libro.getAutor());
             dicclibro.put("title", libro.getTitulo());
             dicclibro.put("author", libro.getAutor());
             dicclibro.put("editorial", libro.getEditorial());
